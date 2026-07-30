@@ -196,6 +196,10 @@
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
+    .hero-note {
+      margin-top: 1.5rem;
+      font-size: 0.85rem; color: var(--muted2); font-style: italic;
+    }
     .hero-stat-label { font-size: 0.78rem; color: var(--muted2); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
 
     /* Hero card side */
@@ -535,6 +539,10 @@
       transition: transform 0.2s, border-color 0.2s;
     }
     .contact-link:hover { transform: translateY(-3px); }
+    .contact-note {
+      margin-top: 2rem;
+      font-size: 0.9rem; color: var(--muted2); font-style: italic;
+    }
     .contact-link-icon { font-size: 1.5rem; }
     .contact-link-label { font-size: 0.75rem; color: var(--muted2); font-weight: 500; }
     .contact-link-value { font-size: 0.85rem; color: var(--text); font-weight: 600; }
@@ -654,6 +662,7 @@
           </a>
           <a href="#contact" class="btn-secondary">
             <span>Get In Touch</span>
+            <span aria-hidden="true">→</span>
           </a>
         </div>
         <div class="hero-stats">
@@ -674,6 +683,7 @@
             <div class="hero-stat-label">Apps Built</div>
           </div>
         </div>
+        <p class="hero-note">Resume available upon request.</p>
       </div>
 
       <div class="hero-card-area">
@@ -1275,6 +1285,7 @@
           <div class="contact-link-value">gmail.com</div>
         </a>
       </div>
+      <p class="contact-note">Resume and portfolio available upon request.</p>
     </div>
   </section>
   </main>
