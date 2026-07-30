@@ -1,0 +1,28 @@
+# Kept local — this repo is published publicly at anudhi-m.github.io,
+# so anything committed here is downloadable by anyone with the filename.
+
+# Personal narration transcript (source material, not for publication)
+NARRATIVE.md
+
+# Job-search portfolio deck
+*.pptx
+
+# Screenshots no longer used by the site, but still needed locally
+# by the deck build script
+screenshot_bingo_login.png
+screenshot_bingo_card.png
+screenshot_bingo_leaderboard.png
+
+# Scripts that build the PowerPoint deck / run the a11y audit.
+# Keep these! They live nowhere else.
+_local-tools/
+
+# Screenshots from the old featured-project carousel, no longer used by
+# the site. Untracked so they stay on disk for backup elsewhere.
+screenshot_dashboard.png
+screenshot_discussions.png
+screenshot_awards.png
+
+# OS / editor noise
+.DS_Store
+.vscode/

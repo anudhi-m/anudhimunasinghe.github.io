@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anudhi Munasinghe | Researcher & Data Scientist</title>
+  <title>Anudhi Munasinghe | Researcher & Data Analyst</title>
   <meta name="description" content="Anudhi Munasinghe — Senior Research Scientist, PhD, devoted to bringing equity to education through data, research, and technology." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,8 +14,8 @@
     html { scroll-behavior: smooth; font-size: 16px; }
     body {
       font-family: 'Inter', sans-serif;
-      background: #0d1a12;
-      color: #e8e4d9;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.7;
       overflow-x: hidden;
     }
@@ -23,24 +23,35 @@
     img { max-width: 100%; display: block; }
 
     /* ─── Color Tokens ─────────────────────────────────────── */
+    /* Light "neutral pastel" theme: warm cream page, charcoal type,
+       green + gold kept as small accent pops. Accents are deliberately
+       darker than a dark-theme palette so they stay legible on cream. */
     :root {
-      --coral:   #4a9b6f;
-      --orange:  #6aaa82;
-      --teal:    #8bc4a0;
-      --purple:  #c8a96e;
-      --pink:    #a8d5b8;
-      --yellow:  #d4b483;
-      --grad1: linear-gradient(135deg, #4a9b6f 0%, #6aaa82 50%, #8bc4a0 100%);
-      --grad2: linear-gradient(135deg, #c8a96e 0%, #d4b483 100%);
-      --grad3: linear-gradient(135deg, #8bc4a0 0%, #6aaa82 100%);
-      --surface: #132018;
-      --surface2: #1c2a1e;
-      --border: rgba(255,255,255,0.07);
+      --coral:   #286b48;
+      --orange:  #316a49;
+      --teal:    #246a63;
+      --purple:  #765b24;
+      --pink:    #396851;
+      --yellow:  #745c28;
+      --grad1: linear-gradient(135deg, #26704a 0%, #286b48 50%, #316a49 100%);
+      --grad2: linear-gradient(135deg, #7d5f22 0%, #745c28 100%);
+      --grad3: linear-gradient(135deg, #246a63 0%, #286b48 100%);
+
+      --bg:       #f6f5f2;   /* page — warm cream            */
+      --surface:  #efede8;   /* alternating section band     */
+      --surface2: #ffffff;   /* cards                        */
+      --border:   rgba(17,24,20,0.10);
+
+      --heading:  #101317;   /* headings                     */
+      --text:     #22262a;   /* body / emphasis              */
+      --muted:    #454f58;   /* secondary body copy          */
+      --muted2:   #56616b;   /* tertiary body copy           */
+      --dim:      #5f676f;   /* dates, footer, fine print    */
     }
 
     /* ─── Scrollbar ────────────────────────────────────────── */
     ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #0d1a12; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--coral); border-radius: 4px; }
 
     /* ─── Typography ───────────────────────────────────────── */
@@ -52,7 +63,7 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 clamp(1.5rem, 5vw, 4rem);
       height: 64px;
-      background: rgba(13,26,18,0.85);
+      background: rgba(246,245,242,0.85);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       transition: background 0.3s;
@@ -70,11 +81,11 @@
     .nav-links a {
       font-size: 0.875rem;
       font-weight: 500;
-      color: #8a9e8f;
+      color: var(--muted);
       transition: color 0.2s;
       letter-spacing: 0.025em;
     }
-    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover { color: var(--heading); }
     .nav-cta {
       background: var(--grad1);
       color: #fff !important;
@@ -87,7 +98,7 @@
     }
     .nav-cta:hover { opacity: 0.85; transform: translateY(-1px); }
     .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
-    .hamburger span { width: 24px; height: 2px; background: #e8e4d9; border-radius: 2px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; }
 
     /* ─── Hero ─────────────────────────────────────────────── */
     #hero {
@@ -98,9 +109,9 @@
     }
     .hero-bg {
       position: absolute; inset: 0; z-index: 0;
-      background: radial-gradient(ellipse 80% 60% at 60% 20%, rgba(74,155,111,0.14) 0%, transparent 60%),
-                  radial-gradient(ellipse 50% 50% at 20% 80%, rgba(200,169,110,0.09) 0%, transparent 50%),
-                  radial-gradient(ellipse 40% 40% at 80% 70%, rgba(139,196,160,0.07) 0%, transparent 50%);
+      background: radial-gradient(ellipse 80% 60% at 60% 20%, rgba(40,107,72,0.14) 0%, transparent 60%),
+                  radial-gradient(ellipse 50% 50% at 20% 80%, rgba(118,91,36,0.09) 0%, transparent 50%),
+                  radial-gradient(ellipse 40% 40% at 80% 70%, rgba(36,106,99,0.07) 0%, transparent 50%);
     }
     .hero-grid {
       display: grid; grid-template-columns: 1fr 1fr;
@@ -109,8 +120,8 @@
     }
     .hero-eyebrow {
       display: inline-flex; align-items: center; gap: 0.5rem;
-      background: rgba(74,155,111,0.12);
-      border: 1px solid rgba(74,155,111,0.3);
+      background: rgba(40,107,72,0.12);
+      border: 1px solid rgba(40,107,72,0.3);
       padding: 0.35rem 1rem;
       border-radius: 100px;
       font-size: 0.8rem;
@@ -125,7 +136,7 @@
     .hero-title {
       font-size: clamp(2.5rem, 5vw, 4rem);
       font-weight: 900;
-      color: #fff;
+      color: var(--heading);
       margin-bottom: 0.5rem;
       letter-spacing: -0.02em;
     }
@@ -140,7 +151,7 @@
     }
     .hero-desc {
       font-size: 1.05rem;
-      color: #8a9e8f;
+      color: var(--muted);
       max-width: 540px;
       margin-bottom: 2.5rem;
       line-height: 1.8;
@@ -155,21 +166,21 @@
       font-weight: 700;
       font-size: 0.95rem;
       transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 20px rgba(74,155,111,0.3);
+      box-shadow: 0 4px 20px rgba(40,107,72,0.3);
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(74,155,111,0.4); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(40,107,72,0.4); }
     .btn-secondary {
       display: inline-flex; align-items: center; gap: 0.5rem;
       background: transparent;
-      border: 2px solid rgba(255,255,255,0.15);
-      color: #e8e4d9;
+      border: 2px solid rgba(17,24,20,0.18);
+      color: var(--text);
       padding: 0.8rem 2rem;
       border-radius: 100px;
       font-weight: 600;
       font-size: 0.95rem;
       transition: border-color 0.2s, background 0.2s;
     }
-    .btn-secondary:hover { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.05); }
+    .btn-secondary:hover { border-color: rgba(17,24,20,0.35); background: rgba(17,24,20,0.05); }
     .hero-stats {
       display: flex; gap: 2rem;
       margin-top: 3rem;
@@ -185,7 +196,7 @@
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
-    .hero-stat-label { font-size: 0.78rem; color: #5a7060; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+    .hero-stat-label { font-size: 0.78rem; color: var(--muted2); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
 
     /* Hero card side */
     .hero-card-area {
@@ -216,8 +227,8 @@
       color: white;
       margin-bottom: 1.25rem;
     }
-    .hero-card-name { font-family: 'Poppins', sans-serif; font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 0.25rem; }
-    .hero-card-role { font-size: 0.85rem; color: #8a9e8f; margin-bottom: 1.5rem; }
+    .hero-card-name { font-family: 'Poppins', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--heading); margin-bottom: 0.25rem; }
+    .hero-card-role { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
     .hero-card-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
     .badge {
       padding: 0.3rem 0.75rem;
@@ -226,16 +237,37 @@
       font-weight: 600;
       letter-spacing: 0.03em;
     }
-    .badge-coral { background: rgba(74,155,111,0.15); color: var(--coral); border: 1px solid rgba(74,155,111,0.28); }
-    .badge-teal { background: rgba(139,196,160,0.12); color: var(--teal); border: 1px solid rgba(139,196,160,0.25); }
-    .badge-purple { background: rgba(200,169,110,0.12); color: var(--purple); border: 1px solid rgba(200,169,110,0.25); }
-    .badge-yellow { background: rgba(212,180,131,0.12); color: var(--yellow); border: 1px solid rgba(212,180,131,0.25); }
-    .badge-pink { background: rgba(168,213,184,0.12); color: var(--pink); border: 1px solid rgba(168,213,184,0.25); }
-    .badge-orange { background: rgba(106,170,130,0.12); color: var(--orange); border: 1px solid rgba(106,170,130,0.25); }
+    .badge-coral { background: rgba(40,107,72,0.12); color: var(--coral); border: 1px solid rgba(40,107,72,0.28); }
+    .badge-teal { background: rgba(36,106,99,0.12); color: var(--teal); border: 1px solid rgba(36,106,99,0.25); }
+    .badge-purple { background: rgba(118,91,36,0.12); color: var(--purple); border: 1px solid rgba(118,91,36,0.25); }
+    .badge-yellow { background: rgba(116,92,40,0.12); color: var(--yellow); border: 1px solid rgba(116,92,40,0.25); }
+    .badge-pink { background: rgba(57,104,81,0.12); color: var(--pink); border: 1px solid rgba(57,104,81,0.25); }
+    .badge-orange { background: rgba(49,106,73,0.12); color: var(--orange); border: 1px solid rgba(49,106,73,0.25); }
+    /* Inline links in body copy: accent colour + underline. Not browser blue —
+       there is no blue anywhere in this palette. */
+    .ilink,
+    .pub-title a {
+      color: var(--coral);
+      font-weight: 500;
+      font-style: normal;   /* .pub-venue is italic; keep link treatment uniform */
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+      text-decoration-color: rgba(40,107,72,0.45);
+      transition: color 0.2s, text-decoration-color 0.2s;
+    }
+    .ilink:hover,
+    .pub-title a:hover { color: var(--heading); text-decoration-color: currentColor; }
+    .ilink:focus-visible,
+    .pub-title a:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; border-radius: 2px; }
+
+    a.badge { cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+    a.badge:hover { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(17,24,20,0.12); }
+    a.badge:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
     .hero-card-divider { height: 1px; background: var(--border); margin: 1rem 0; }
-    .hero-card-detail { font-size: 0.8rem; color: #5a7060; display: flex; align-items: center; gap: 0.5rem; }
+    .hero-card-detail { font-size: 0.8rem; color: var(--muted2); display: flex; align-items: center; gap: 0.5rem; }
     .hero-card-detail + .hero-card-detail { margin-top: 0.5rem; }
-    .hero-card-detail span { color: #8a9e8f; }
+    .hero-card-detail span { color: var(--muted); }
 
     /* ─── Section Base ──────────────────────────────────────── */
     section { padding: 6rem clamp(1.5rem, 8vw, 8rem); }
@@ -251,15 +283,15 @@
     .section-title {
       font-size: clamp(1.75rem, 3vw, 2.5rem);
       font-weight: 800;
-      color: #fff;
+      color: var(--heading);
       margin-bottom: 1rem;
     }
-    .section-desc { font-size: 1rem; color: #5a7060; max-width: 600px; margin-bottom: 3.5rem; }
+    .section-desc { font-size: 1rem; color: var(--muted2); max-width: 600px; margin-bottom: 3.5rem; }
 
     /* ─── About ─────────────────────────────────────────────── */
     .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-    .about-text p { color: #8a9e8f; line-height: 1.9; margin-bottom: 1.25rem; font-size: 1rem; }
-    .about-text p strong { color: #e8e4d9; font-weight: 600; }
+    .about-text p { color: var(--muted); line-height: 1.9; margin-bottom: 1.25rem; font-size: 1rem; }
+    .about-text p strong { color: var(--text); font-weight: 600; }
     .about-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .highlight-card {
       background: var(--surface2);
@@ -268,10 +300,10 @@
       padding: 1.5rem;
       transition: border-color 0.2s, transform 0.2s;
     }
-    .highlight-card:hover { border-color: rgba(74,155,111,0.35); transform: translateY(-2px); }
+    .highlight-card:hover { border-color: rgba(40,107,72,0.35); transform: translateY(-2px); }
     .highlight-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
-    .highlight-title { font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 0.35rem; }
-    .highlight-text { font-size: 0.82rem; color: #5a7060; line-height: 1.6; }
+    .highlight-title { font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 700; color: var(--heading); margin-bottom: 0.35rem; }
+    .highlight-text { font-size: 0.82rem; color: var(--muted2); line-height: 1.6; }
 
     /* ─── Skills ─────────────────────────────────────────────── */
     .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
@@ -290,15 +322,15 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 1.2rem;
     }
-    .skill-card-title { font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 700; color: #fff; }
+    .skill-card-title { font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--heading); }
     .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .skill-tag {
       padding: 0.25rem 0.65rem;
       border-radius: 100px;
       font-size: 0.72rem;
       font-weight: 500;
-      background: rgba(255,255,255,0.06);
-      color: #8a9e8f;
+      background: rgba(17,24,20,0.05);
+      color: var(--muted);
       border: 1px solid var(--border);
     }
 
@@ -328,7 +360,7 @@
       flex: 1;
       transition: border-color 0.2s;
     }
-    .timeline-item:hover .timeline-content { border-color: rgba(74,155,111,0.22); }
+    .timeline-item:hover .timeline-content { border-color: rgba(40,107,72,0.22); }
     .timeline-meta {
       display: flex; align-items: center; gap: 0.75rem;
       margin-bottom: 0.5rem; flex-wrap: wrap;
@@ -338,135 +370,97 @@
       font-size: 0.75rem; font-weight: 700;
       letter-spacing: 0.08em; text-transform: uppercase;
     }
-    .timeline-date { font-size: 0.75rem; color: #4a5e50; }
-    .timeline-title { font-family: 'Poppins', sans-serif; font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 0.75rem; }
-    .timeline-desc { font-size: 0.9rem; color: #5a7060; line-height: 1.8; }
+    .timeline-date { font-size: 0.75rem; color: var(--dim); }
+    .timeline-title { font-family: 'Poppins', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--heading); margin-bottom: 0.75rem; }
+    .timeline-desc { font-size: 0.9rem; color: var(--muted2); line-height: 1.8; }
     .timeline-highlights { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
-    /* ─── Portfolio ──────────────────────────────────────────── */
-    .portfolio-featured {
+    /* ─── Portfolio (single-project click-through) ───────────── */
+    .pf { max-width: 900px; }
+    .pf-row { display: flex; align-items: center; gap: 1.25rem; }
+    .pf-nav {
+      width: 44px; height: 44px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
       background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      overflow: hidden;
-      margin-bottom: 2.5rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      border: 2px solid var(--coral); border-radius: 50%;
+      color: var(--coral); font-size: 1.2rem; font-weight: 700; line-height: 1;
+      box-shadow: 0 1px 4px rgba(17,24,20,0.08);
+      transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
     }
-    .portfolio-featured-visual {
-      padding: 3rem;
-      background: linear-gradient(135deg, rgba(74,155,111,0.12) 0%, rgba(200,169,110,0.12) 50%, rgba(139,196,160,0.12) 100%);
-      display: flex; flex-direction: column; justify-content: center;
-      position: relative;
-      overflow: hidden;
+    .pf-nav:hover { background: var(--coral); color: #fff; transform: translateY(-1px); box-shadow: 0 3px 10px rgba(17,24,20,0.18); }
+    .pf-nav:active { transform: translateY(0); }
+    .pf-nav:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+    .pf-count {
+      font-size: 0.75rem; font-weight: 600; color: var(--dim);
+      letter-spacing: 0.08em; text-transform: uppercase;
     }
-    .portfolio-featured-visual::before {
-      content: '';
-      position: absolute;
-      top: -50%; left: -50%;
-      width: 200%; height: 200%;
-      background: radial-gradient(circle, rgba(74,155,111,0.10) 0%, transparent 60%);
-      animation: float 8s ease-in-out infinite;
-    }
-    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
-    .app-mockup {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 16px;
-      padding: 1.25rem;
-      position: relative; z-index: 1;
-    }
-    .mockup-bar { display: flex; gap: 0.4rem; margin-bottom: 1rem; }
-    .mockup-dot { width: 10px; height: 10px; border-radius: 50%; }
-    .mockup-nav {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 8px;
-      padding: 0.75rem;
-      margin-bottom: 0.75rem;
-      display: flex; gap: 0.5rem; align-items: center;
-    }
-    .mockup-nav-item {
-      padding: 0.25rem 0.6rem;
-      border-radius: 6px;
-      font-size: 0.65rem;
-      color: #5a7060;
-    }
-    .mockup-nav-item.active { background: rgba(74,155,111,0.15); color: var(--coral); font-weight: 600; }
-    .mockup-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-    .mockup-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 8px;
-      padding: 0.75rem;
-      font-size: 0.6rem;
-    }
-    .mockup-card-title { color: #8a9e8f; font-weight: 600; margin-bottom: 0.35rem; }
-    .mockup-card-val { color: #fff; font-size: 0.9rem; font-family: 'Poppins', sans-serif; font-weight: 700; }
-    .mockup-bar-chart { margin-top: 0.5rem; display: flex; align-items: flex-end; gap: 3px; height: 24px; }
-    .mockup-bar-item { background: var(--coral); border-radius: 2px 2px 0 0; flex: 1; opacity: 0.6; }
-    .portfolio-featured-info { padding: 3rem; display: flex; flex-direction: column; justify-content: center; }
-    .portfolio-tag {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: rgba(74,155,111,0.12);
-      border: 1px solid rgba(74,155,111,0.28);
-      padding: 0.3rem 0.85rem;
-      border-radius: 100px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--coral);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 1.25rem;
-      width: fit-content;
-    }
-    .portfolio-title { font-size: 1.75rem; font-weight: 800; color: #fff; margin-bottom: 1rem; }
-    .portfolio-desc { font-size: 0.92rem; color: #5a7060; line-height: 1.85; margin-bottom: 1.5rem; }
-    .portfolio-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }
-    .tech-chip {
-      padding: 0.3rem 0.75rem;
-      border-radius: 8px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      background: rgba(255,255,255,0.06);
-      color: #8a9e8f;
-      border: 1px solid var(--border);
-    }
-    .portfolio-features { margin-bottom: 2rem; }
-    .portfolio-feature {
-      display: flex; align-items: flex-start; gap: 0.75rem;
-      margin-bottom: 0.6rem;
-      font-size: 0.88rem;
-      color: #8a9e8f;
-    }
-    .portfolio-feature::before { content: "▹"; color: var(--coral); flex-shrink: 0; margin-top: 0.1rem; }
-    .portfolio-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-    .link-btn {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      padding: 0.6rem 1.25rem;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      transition: opacity 0.2s, transform 0.2s;
-    }
-    .link-btn:hover { opacity: 0.8; transform: translateY(-1px); }
-    .link-btn-primary { background: var(--grad1); color: #fff; }
-    .link-btn-ghost { background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: #e8e4d9; }
 
-    .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-    .project-card {
+    /* Every project occupies the same grid cell, so the section never
+       jumps height as you click between them. */
+    .pf-stage { flex: 1; min-width: 0; display: grid; }
+    .pf-item {
+      grid-area: 1 / 1;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 0.35s, transform 0.35s, visibility 0.35s;
+      display: flex; flex-direction: column; justify-content: center;
       background: var(--surface2);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 1.75rem;
-      transition: transform 0.2s, border-color 0.2s;
-      display: flex; flex-direction: column;
+      padding: 2.5rem;
     }
-    .project-card:hover { transform: translateY(-4px); border-color: rgba(200,169,110,0.32); }
-    .project-card-icon { font-size: 2rem; margin-bottom: 1rem; }
-    .project-card-title { font-family: 'Poppins', sans-serif; font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
-    .project-card-desc { font-size: 0.87rem; color: #5a7060; line-height: 1.75; flex: 1; margin-bottom: 1.25rem; }
-    .project-card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pf-item.active { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+    .pf-icon { font-size: 1.75rem; margin-bottom: 1rem; }
+    .pf-title {
+      font-family: 'Poppins', sans-serif; font-size: 1.35rem; font-weight: 700;
+      color: var(--heading); margin-bottom: 0.85rem;
+    }
+    .pf-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
+    .pf-team { font-size: 0.8rem; color: var(--muted2); line-height: 1.7; margin-bottom: 1.25rem; }
+    .pf-team b { color: var(--heading); font-weight: 600; }
+    .pf-desc:has(+ .pf-team) { margin-bottom: 0.9rem; }
+    .pf-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pf-links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.5rem; }
+    .pf-link {
+      display: inline-block; align-self: flex-start;
+      font-size: 0.8rem; font-weight: 600; color: var(--coral);
+      border-bottom: 1px solid rgba(40,107,72,0.35); padding-bottom: 1px;
+      transition: border-color 0.2s;
+    }
+    .pf-link:hover { border-color: var(--coral); }
+
+    .pf-foot { display: flex; align-items: center; gap: 1.25rem; margin-top: 1.5rem; }
+    .pf-dots { display: flex; gap: 0.1rem; }
+    /* 24x24 hit area for WCAG 2.5.8, with a smaller visual marker inside */
+    .pf-dot {
+      width: 24px; height: 24px; padding: 0; cursor: pointer;
+      border: none; background: none; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pf-dot::before {
+      content: ''; display: block;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: rgba(17,24,20,0.30);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .pf-dot:hover::before { background: rgba(17,24,20,0.55); }
+    .pf-dot.active::before { background: var(--coral); transform: scale(1.35); }
+    .pf-dot:focus-visible { outline: 3px solid var(--coral); outline-offset: 0; }
+
+    @media (max-width: 600px) {
+      .pf-item { padding: 1.75rem; }
+      /* Side arrows would squeeze the card on a phone — let them wrap
+         underneath instead, with the stage taking the full width. */
+      .pf-row { flex-wrap: wrap; gap: 1rem; }
+      .pf-stage { flex: 1 0 100%; order: -1; }
+      /* Narrow screens amplify the height difference between projects, and
+         there is no side-by-side comparison to protect — so let each card
+         size to its own content instead of sharing the tallest height. */
+      .pf-stage > .pf-item { display: none; }
+      .pf-stage > .pf-item.active { display: flex; }
+    }
+
 
     /* ─── Publications ───────────────────────────────────────── */
     .pub-grid { display: grid; gap: 1rem; }
@@ -478,7 +472,7 @@
       display: flex; gap: 1.5rem; align-items: flex-start;
       transition: border-color 0.2s;
     }
-    .pub-card:hover { border-color: rgba(139,196,160,0.28); }
+    .pub-card:hover { border-color: rgba(36,106,99,0.28); }
     .pub-type {
       padding: 0.35rem 0.75rem;
       border-radius: 8px;
@@ -490,16 +484,15 @@
       margin-top: 0.15rem;
       flex-shrink: 0;
     }
-    .pub-type-report { background: rgba(139,196,160,0.12); color: var(--teal); border: 1px solid rgba(139,196,160,0.22); }
-    .pub-type-brief { background: rgba(212,180,131,0.12); color: var(--yellow); border: 1px solid rgba(212,180,131,0.22); }
-    .pub-type-journal { background: rgba(200,169,110,0.12); color: var(--purple); border: 1px solid rgba(200,169,110,0.22); }
-    .pub-type-blog { background: rgba(106,170,130,0.12); color: var(--orange); border: 1px solid rgba(255,154,60,0.2); }
+    .pub-type-report { background: rgba(36,106,99,0.12); color: var(--teal); border: 1px solid rgba(36,106,99,0.22); }
+    .pub-type-brief { background: rgba(116,92,40,0.12); color: var(--yellow); border: 1px solid rgba(116,92,40,0.22); }
+    .pub-type-journal { background: rgba(118,91,36,0.12); color: var(--purple); border: 1px solid rgba(118,91,36,0.22); }
+    .pub-type-blog { background: rgba(49,106,73,0.12); color: var(--orange); border: 1px solid rgba(49,106,73,0.2); }
     .pub-content {}
-    .pub-year { font-size: 0.72rem; color: #4a5e50; margin-bottom: 0.3rem; }
-    .pub-title { font-size: 0.95rem; font-weight: 600; color: #e8e4d9; margin-bottom: 0.25rem; line-height: 1.5; }
-    .pub-title a { color: inherit; }
-    .pub-title a:hover { color: var(--teal); }
-    .pub-venue { font-size: 0.8rem; color: #5a7060; font-style: italic; }
+    .pub-year { font-size: 0.72rem; color: var(--dim); margin-bottom: 0.3rem; }
+    .pub-title { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; line-height: 1.5; }
+    .pub-title a { font-weight: inherit; }   /* keep the title weight, take the link colour */
+    .pub-venue { font-size: 0.8rem; color: var(--muted2); font-style: italic; }
 
     /* ─── Education ──────────────────────────────────────────── */
     .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
@@ -519,10 +512,10 @@
     .edu-card:nth-child(1)::after { background: var(--grad1); }
     .edu-card:nth-child(2)::after { background: var(--grad2); }
     .edu-card:nth-child(3)::after { background: var(--grad3); }
-    .edu-degree { font-family: 'Poppins', sans-serif; font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 0.25rem; }
+    .edu-degree { font-family: 'Poppins', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--heading); margin-bottom: 0.25rem; }
     .edu-school { font-size: 0.9rem; color: var(--coral); font-weight: 600; margin-bottom: 0.35rem; }
-    .edu-location { font-size: 0.8rem; color: #4a5e50; margin-bottom: 0.75rem; }
-    .edu-note { font-size: 0.82rem; color: #5a7060; font-style: italic; line-height: 1.6; }
+    .edu-location { font-size: 0.8rem; color: var(--dim); margin-bottom: 0.75rem; }
+    .edu-note { font-size: 0.82rem; color: var(--muted2); font-style: italic; line-height: 1.6; }
     .edu-honor { display: inline-block; margin-top: 0.75rem; }
 
     /* ─── Contact ────────────────────────────────────────────── */
@@ -530,7 +523,7 @@
     .contact-inner {
       max-width: 640px; margin: 0 auto;
     }
-    .contact-desc { font-size: 1rem; color: #5a7060; margin-bottom: 3rem; line-height: 1.8; }
+    .contact-desc { font-size: 1rem; color: var(--muted2); margin-bottom: 3rem; line-height: 1.8; }
     .contact-links { display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; }
     .contact-link {
       display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
@@ -543,8 +536,8 @@
     }
     .contact-link:hover { transform: translateY(-3px); }
     .contact-link-icon { font-size: 1.5rem; }
-    .contact-link-label { font-size: 0.75rem; color: #5a7060; font-weight: 500; }
-    .contact-link-value { font-size: 0.85rem; color: #e8e4d9; font-weight: 600; }
+    .contact-link-label { font-size: 0.75rem; color: var(--muted2); font-weight: 500; }
+    .contact-link-value { font-size: 0.85rem; color: var(--text); font-weight: 600; }
 
     /* ─── Footer ─────────────────────────────────────────────── */
     footer {
@@ -553,21 +546,21 @@
       display: flex; align-items: center; justify-content: space-between;
       flex-wrap: wrap; gap: 1rem;
     }
-    .footer-copy { font-size: 0.82rem; color: #4a5e50; }
+    .footer-copy { font-size: 0.82rem; color: var(--dim); }
     .footer-links { display: flex; gap: 1.5rem; }
-    .footer-links a { font-size: 0.82rem; color: #4a5e50; transition: color 0.2s; }
+    .footer-links a { font-size: 0.82rem; color: var(--dim); transition: color 0.2s; }
     .footer-links a:hover { color: var(--coral); }
 
     /* ─── Mobile Menu ────────────────────────────────────────── */
     .mobile-menu {
       display: none;
       position: fixed; inset: 0; z-index: 99;
-      background: rgba(13,26,18,0.97);
+      background: var(--bg);
       flex-direction: column;
       align-items: center; justify-content: center; gap: 2rem;
     }
     .mobile-menu.open { display: flex; }
-    .mobile-menu a { font-size: 1.5rem; font-weight: 700; color: #fff; transition: color 0.2s; }
+    .mobile-menu a { font-size: 1.5rem; font-weight: 700; color: var(--heading); transition: color 0.2s; }
     .mobile-menu a:hover { color: var(--coral); }
 
     /* ─── Responsive ─────────────────────────────────────────── */
@@ -575,8 +568,6 @@
       .hero-grid { grid-template-columns: 1fr; }
       .hero-card-area { display: none; }
       .about-grid { grid-template-columns: 1fr; }
-      .portfolio-featured { grid-template-columns: 1fr; }
-      .portfolio-featured-visual { display: none; }
       .nav-links { display: none; }
       .hamburger { display: flex; }
     }
@@ -585,12 +576,36 @@
       .about-highlights { grid-template-columns: 1fr; }
     }
 
+    /* ─── Accessibility ──────────────────────────────────────── */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0;
+      margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: absolute; left: 1rem; top: -3rem; z-index: 200;
+      background: var(--coral); color: #fff;
+      padding: 0.6rem 1.1rem; border-radius: 0 0 10px 10px;
+      font-size: 0.85rem; font-weight: 600;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* Respect a reduced-motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+      }
+      .fade-up { opacity: 1 !important; transform: none !important; }
+    }
+
     /* ─── Animations ─────────────────────────────────────────── */
     .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
     .fade-up.visible { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ═══ NAVIGATION ═══════════════════════════════════════════ -->
   <nav id="navbar">
@@ -621,13 +636,14 @@
   </div>
 
   <!-- ═══ HERO ══════════════════════════════════════════════════ -->
+  <main id="main">
   <section id="hero">
     <div class="hero-bg"></div>
     <div class="hero-grid">
       <div class="hero-text">
         <div class="hero-eyebrow">Senior Research Scientist</div>
         <h1 class="hero-title">Anudhi Munasinghe</h1>
-        <div class="hero-subtitle">Researcher · Data Scientist · Builder</div>
+        <div class="hero-subtitle">Researcher · Data Analyst · Builder</div>
         <p class="hero-desc">
           PhD researcher devoted to bringing equity to education — turning complex data into actionable insights, building tools that support student success, and bridging the gap between research and technology.
         </p>
@@ -664,20 +680,20 @@
         <div class="hero-card">
           <div class="hero-card-avatar">AM</div>
           <div class="hero-card-name">Anudhi Munasinghe, PhD</div>
-          <div class="hero-card-role">Senior Research Scientist · WGU Labs</div>
+          <div class="hero-card-role">Senior Research Scientist</div>
           <div class="hero-card-badges">
             <span class="badge badge-coral">Equity Research</span>
             <span class="badge badge-teal">Data Science</span>
             <span class="badge badge-purple">EdTech</span>
             <span class="badge badge-yellow">Vibe Coding</span>
-            <span class="badge badge-pink">Machine Learning</span>
+            <span class="badge badge-pink">Predictive Analytics</span>
             <span class="badge badge-orange">R · Python · SQL</span>
           </div>
           <div class="hero-card-divider"></div>
-          <div class="hero-card-detail">📍 <span>Salt Lake City, UT</span></div>
+          <div class="hero-card-detail">📍 <span>San Jose, CA</span></div>
           <div class="hero-card-detail">🎓 <span>UC Santa Barbara, York University</span></div>
-          <div class="hero-card-detail">🔬 <span>Student outcomes, equity, EdTech</span></div>
-          <div class="hero-card-detail">🛠 <span>React, Firebase, R, Python, Tableau</span></div>
+          <div class="hero-card-detail">🔬 <span>Student success, Equity in Education, AI and EdTech</span></div>
+          <div class="hero-card-detail">🛠 <span>R, SQL, Tableau, Python, Claude, Firebase</span></div>
         </div>
       </div>
     </div>
@@ -690,10 +706,10 @@
     <p class="section-desc">Driven by a mission to reduce inequity in education through rigorous research and innovative tools.</p>
     <div class="about-grid fade-up">
       <div class="about-text">
-        <p>I'm a <strong>researcher and data scientist</strong> with a PhD in Psychological and Brain Sciences from UC Santa Barbara, with over 9 years of experience designing and managing rigorous research projects that advance equity in education.</p>
-        <p>At <strong>WGU Labs</strong>, I lead mixed-method research initiatives — from survey design and student interviews to machine learning models and predictive analytics — all aimed at understanding and improving student outcomes for underrepresented populations.</p>
+        <p>I'm a <strong>researcher and data analyst</strong> with a PhD in Psychological and Brain Sciences from UC Santa Barbara, with over 9 years of experience designing and managing rigorous research projects that advance equity in education.</p>
+        <p>At WGU Labs as a <strong>Senior Research Scientist</strong>, I led mixed-method research initiatives — from survey design and student interviews to descriptive and predictive analytics — all aimed at understanding and improving student outcomes for underserved populations.</p>
         <p>What sets me apart is that I don't just analyze data — I <strong>build</strong>. I vibe-code full-stack web applications, Tableau dashboards, and data tools that make research insights accessible and actionable for educators, administrators, and policymakers.</p>
-        <p>I also write. My reports and briefs have been featured in <em>Inside Higher Ed</em> and <em>GlobeNewswire</em>, and I've presented at national conferences like AEFP and SPSP.</p>
+        <p>I also <strong>write</strong>. My reports and briefs have been featured in <a class="ilink" href="https://www.insidehighered.com/news/quick-takes/2024/01/11/new-report-finds-student-debt-hurts-minority-groups-most" target="_blank" rel="noopener">Inside Higher Ed</a> and <a class="ilink" href="https://www.luminafoundation.org/resource/drowning-in-debt/" target="_blank" rel="noopener">Lumina</a>, and I've presented at national conferences like AEFP and SPSP.</p>
       </div>
       <div class="about-highlights">
         <div class="highlight-card">
@@ -704,7 +720,7 @@
         <div class="highlight-card">
           <div class="highlight-icon">📊</div>
           <div class="highlight-title">Data Science</div>
-          <div class="highlight-text">Predictive modeling, clustering, machine learning, and data visualization with R and Python.</div>
+          <div class="highlight-text">Predictive modeling, clustering, and data visualization with R and Python.</div>
         </div>
         <div class="highlight-card">
           <div class="highlight-icon">🛠️</div>
@@ -726,9 +742,9 @@
     <h2 class="section-title">Skills & Tools</h2>
     <p class="section-desc">A versatile toolkit spanning research methods, data science, AI, and software development.</p>
     <div class="skills-grid fade-up">
-      <div class="skill-card" style="border-color:rgba(74,155,111,0.15)">
+      <div class="skill-card" style="border-color:rgba(40,107,72,0.15)">
         <div class="skill-card-header">
-          <div class="skill-icon" style="background:rgba(74,155,111,0.13)">🔬</div>
+          <div class="skill-icon" style="background:rgba(40,107,72,0.13)">🔬</div>
           <div class="skill-card-title">Research Methods</div>
         </div>
         <div class="skill-tags">
@@ -744,9 +760,9 @@
           <span class="skill-tag">Web Scraping</span>
         </div>
       </div>
-      <div class="skill-card" style="border-color:rgba(139,196,160,0.16)">
+      <div class="skill-card" style="border-color:rgba(36,106,99,0.16)">
         <div class="skill-card-header">
-          <div class="skill-icon" style="background:rgba(139,196,160,0.12)">📊</div>
+          <div class="skill-icon" style="background:rgba(36,106,99,0.12)">📊</div>
           <div class="skill-card-title">Data & Analytics</div>
         </div>
         <div class="skill-tags">
@@ -761,9 +777,9 @@
           <span class="skill-tag">Google Analytics</span>
         </div>
       </div>
-      <div class="skill-card" style="border-color:rgba(200,169,110,0.15)">
+      <div class="skill-card" style="border-color:rgba(118,91,36,0.15)">
         <div class="skill-card-header">
-          <div class="skill-icon" style="background:rgba(200,169,110,0.12)">🤖</div>
+          <div class="skill-icon" style="background:rgba(118,91,36,0.12)">🤖</div>
           <div class="skill-card-title">AI & Development Tools</div>
         </div>
         <div class="skill-tags">
@@ -774,13 +790,12 @@
           <span class="skill-tag">React</span>
           <span class="skill-tag">Firebase</span>
           <span class="skill-tag">TypeScript</span>
-          <span class="skill-tag">Tailwind CSS</span>
           <span class="skill-tag">Git / GitHub</span>
         </div>
       </div>
-      <div class="skill-card" style="border-color:rgba(212,180,131,0.16)">
+      <div class="skill-card" style="border-color:rgba(116,92,40,0.16)">
         <div class="skill-card-header">
-          <div class="skill-icon" style="background:rgba(212,180,131,0.12)">📈</div>
+          <div class="skill-icon" style="background:rgba(116,92,40,0.12)">📈</div>
           <div class="skill-card-title">Statistical Methods</div>
         </div>
         <div class="skill-tags">
@@ -794,9 +809,9 @@
           <span class="skill-tag">Item Response Theory</span>
         </div>
       </div>
-      <div class="skill-card" style="border-color:rgba(168,213,184,0.16)">
+      <div class="skill-card" style="border-color:rgba(57,104,81,0.16)">
         <div class="skill-card-header">
-          <div class="skill-icon" style="background:rgba(168,213,184,0.12)">✍️</div>
+          <div class="skill-icon" style="background:rgba(57,104,81,0.12)">✍️</div>
           <div class="skill-card-title">Communication</div>
         </div>
         <div class="skill-tags">
@@ -810,9 +825,9 @@
           <span class="skill-tag">Executive Briefs</span>
         </div>
       </div>
-      <div class="skill-card" style="border-color:rgba(106,170,130,0.16)">
+      <div class="skill-card" style="border-color:rgba(49,106,73,0.16)">
         <div class="skill-card-header">
-          <div class="skill-icon" style="background:rgba(106,170,130,0.12)">📋</div>
+          <div class="skill-icon" style="background:rgba(49,106,73,0.12)">📋</div>
           <div class="skill-card-title">Project Management</div>
         </div>
         <div class="skill-tags">
@@ -845,7 +860,7 @@
           </div>
           <div class="timeline-title">Senior Research Scientist</div>
           <div class="timeline-desc">
-            Lead mixed-method research on student outcomes, equity, and EdTech adoption. Manage cross-functional teams and major national research partnerships — including a landmark student loan debt study with Savi and Gallup (featured in <em>Inside Higher Ed</em> and <em>GlobeNewswire</em>). Build data products using R, Python, SQL, Databricks, and Tableau, and vibe-code full-stack web applications to visualize research insights.
+            Led mixed-method research on student outcomes, equity, and EdTech adoption. Managed cross-functional teams and major national research partnerships — including a landmark student loan debt study with Savi and Gallup (featured in <a class="ilink" href="https://www.insidehighered.com/news/quick-takes/2024/01/11/new-report-finds-student-debt-hurts-minority-groups-most" target="_blank" rel="noopener">Inside Higher Ed</a> and <a class="ilink" href="https://www.luminafoundation.org/resource/drowning-in-debt/" target="_blank" rel="noopener">Lumina</a>). Built data products using R, Python, SQL, Databricks, and Tableau, and vibe-coded full-stack web applications to visualize research insights. Partnered with fellow researchers, consultants, and designers to bring data analytics and research insights to collaborative projects. Led workshops on R, data analysis, and Qualtrics survey building to expand colleagues' toolkits and bring education to the workplace.
           </div>
           <div class="timeline-highlights">
             <span class="badge badge-coral">Research Leadership</span>
@@ -883,7 +898,7 @@
           </div>
           <div class="timeline-title">Data Intern</div>
           <div class="timeline-desc">
-            Wrangled data from SQL, Google Analytics, and Mailchimp using Google Data Studio. Ran chi-square tests and cluster analyses, creating client-facing visualizations to drive business strategy.
+            Wrangled data from SQL, Google Analytics, and Mailchimp using Google Data Studio. Ran chi-square tests and cluster analyses, creating stakeholder-facing visualizations and dashboards to drive business strategy.
           </div>
           <div class="timeline-highlights">
             <span class="badge badge-teal">SQL</span>
@@ -920,122 +935,146 @@
     <h2 class="section-title">Portfolio</h2>
     <p class="section-desc">From full-stack web apps to data dashboards — research tools that actually ship.</p>
 
-    <!-- Featured Project -->
-    <div class="portfolio-featured fade-up">
-      <div class="portfolio-featured-visual">
-        <div class="screenshot-carousel" id="screenshotCarousel">
-          <div class="screenshot-slides">
-            <div class="screenshot-slide active">
-              <img src="screenshot_dashboard.png" alt="WGU Cohort App — Dashboard Home" style="width:100%;border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,0.4);" />
-            </div>
-            <div class="screenshot-slide">
-              <img src="screenshot_discussions.png" alt="WGU Cohort App — Discussions Feed" style="width:100%;border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,0.4);" />
-            </div>
-            <div class="screenshot-slide">
-              <img src="screenshot_awards.png" alt="WGU Cohort App — Peer Awards" style="width:100%;border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,0.4);" />
-            </div>
+    <div class="pf fade-up" id="pf">
+      <div class="pf-row">
+        <button class="pf-nav" type="button" onclick="pfGo(-1)" aria-label="Previous project">&#8592;</button>
+
+        <div class="pf-stage" id="pfStage" aria-live="polite">
+
+        <article class="pf-item active">
+          <div class="pf-icon">📑</div>
+          <h3 class="pf-title">WGU Labs x Savi: The Impact of Student Loan Debt</h3>
+          <p class="pf-desc">
+            A national study of student loan borrowers with Savi and Gallup, published as a brief and a full report. The finding that 43% are struggling — and that the weight falls hardest on borrowers without a degree — drew national press and a call to action for policy reform.
+          </p>
+          <p class="pf-team"><b>Team:</b> Client Executive Stakeholders, Client Marketing &amp; Communications, Internal Marketing &amp; Communications, Internal Research, Accelerator Leadership, and Creative &amp; Graphics</p>
+          <div class="pf-tags">
+            <a class="badge badge-teal" target="_blank" rel="noopener"
+               href="https://www.insidehighered.com/news/quick-takes/2024/01/11/new-report-finds-student-debt-hurts-minority-groups-most">Inside Higher Ed ↗</a>
+            <a class="badge badge-purple" target="_blank" rel="noopener"
+               href="https://www.luminafoundation.org/resource/drowning-in-debt/">Lumina Foundation ↗</a>
+            <a class="badge badge-pink" target="_blank" rel="noopener"
+               href="https://finance.yahoo.com/news/research-wgu-labs-savi-shows-140000947.html">Yahoo! Finance ↗</a>
+            <a class="badge badge-yellow" target="_blank" rel="noopener"
+               href="https://www.wgulabs.org/posts/4-takeaways-from-aefp-2024">AEFP 2024 ↗</a>
           </div>
-          <div class="screenshot-tabs">
-            <button class="screenshot-tab active" onclick="showSlide(0)">🏠 Dashboard</button>
-            <button class="screenshot-tab" onclick="showSlide(1)">💬 Discussions</button>
-            <button class="screenshot-tab" onclick="showSlide(2)">🏆 Peer Awards</button>
+          <div class="pf-links">
+            <a class="pf-link" href="https://www.wgulabs.org/posts/drowning-in-debt-student-loans-weigh-down-borrowers" target="_blank">Read the full report →</a>
+            <a class="pf-link" href="https://www.wgulabs.org/posts/left-adrift-student-loan-repayment" target="_blank">Read the brief →</a>
           </div>
+        </article>
+        <article class="pf-item">
+          <div class="pf-icon">🤝</div>
+          <h3 class="pf-title">Beyond Counseling: Peer Support for Online Learners</h3>
+          <p class="pf-desc">
+            Can peer support widen access to mental health care for students who study online? WGU piloted Peers.net with Flourish Labs, and students took it up at roughly the same rate as traditional counseling — with over 85% saying it helped. The clearest lesson was that peer support works as a bridge into care rather than a replacement for it.
+          </p>
+          <p class="pf-desc">
+            I came in at the start, researching how individual states license peer support, and authored the published report.
+          </p>
+          <p class="pf-team"><b>Team:</b> Flourish Labs (partner), Internal Research, WGU Student Wellbeing, Editorial, and Creative &amp; Graphics</p>
+          <div class="pf-tags">
+            <span class="badge badge-teal">Student Wellbeing</span>
+            <span class="badge badge-coral">Mixed Methods</span>
+            <span class="badge badge-purple">Published Report</span>
+          </div>
+          <div class="pf-links">
+            <a class="pf-link" href="https://www.wgulabs.org/posts/beyond-counseling-unlocking-student-belonging-through-peer-connection" target="_blank" rel="noopener">Read the article →</a>
+            <a class="pf-link" href="https://cdn.prod.website-files.com/63bd879ba121b5fb1e3d205d/68dbf89ad8e3036495a1e292_Flourish%20Labs_Report_09-26-2025.pdf" target="_blank" rel="noopener">Read the report (PDF) →</a>
+          </div>
+        </article>
+        <article class="pf-item">
+          <div class="pf-icon">🎓</div>
+          <h3 class="pf-title">EdTech and the Evolving Role of Faculty</h3>
+          <p class="pf-desc">
+            The third annual CIN Faculty EdTech Survey, asking faculty how their role is changing as technology reshapes teaching. 92% expect to use more EdTech — yet fewer than a third believe higher education is heading in the right direction, and 41% report burnout tied to technology fatigue. Where a faculty member stood depended heavily on whether they taught online or face-to-face.
+          </p>
+          <p class="pf-desc">
+            I was the data analyst and writer on this project.
+          </p>
+          <p class="pf-team"><b>Team:</b> College Innovation Network, Internal Research, CIN Member Institutions, Editorial, and Creative &amp; Graphics</p>
+          <div class="pf-tags">
+            <span class="badge badge-teal">Faculty Experience</span>
+            <span class="badge badge-coral">Survey Research</span>
+            <span class="badge badge-purple">Published Report</span>
+          </div>
+          <div class="pf-links">
+            <a class="pf-link" href="https://www.wgulabs.org/posts/2024-cin-faculty-edtech-survey-edtech-and-the-evolving-role-of-faculty" target="_blank" rel="noopener">Read the article →</a>
+            <a class="pf-link" href="https://cdn.prod.website-files.com/63bd879ba121b5fb1e3d205d/66c60cb332d64cea6ec0c6a1_Final_2024%20Faculty%20EdTech%20Survey.pdf" target="_blank" rel="noopener">Read the report (PDF) →</a>
+          </div>
+        </article>
+        <article class="pf-item">
+          <div class="pf-icon">🏘️</div>
+          <h3 class="pf-title">WGU Cohort App</h3>
+          <p class="pf-desc">
+            A community platform that places online students into small cohorts and gives them a reason to talk to each other. </p>
+          <p class="pf-desc">Structured activities across a 6-week program are intended to promote student conversation and lead to student ownership over their community. I designed it, built it with Claude Code using the VS code IDE, user-tested it with designers, re-worked it to accommodate accessibility needs and make it more user-friendly, and ran it as a live pilot. The pilot included user-testing with students, a pre-pilot survey, a post-pilot survey, and engagement metrics downloaded from the app.
+          </p>
+          <p class="pf-desc">
+            Results showed a deep need to create safe and collaborative spaces for online learners to build community.
+          </p>
+          <p class="pf-team"><b>Team:</b> Research, Client Partnerships, and Engineering</p>
+          <div class="pf-tags">
+            <span class="badge badge-coral">React</span>
+            <span class="badge badge-teal">TypeScript</span>
+            <span class="badge badge-purple">Firebase</span>
+            <span class="badge badge-yellow">Pilot Study</span>
+          </div>
+        </article>
+        <article class="pf-item">
+          <div class="pf-icon">📊</div>
+          <h3 class="pf-title">Student Success Research Dashboards</h3>
+          <p class="pf-desc">
+            Interactive dashboards connecting student demographics and academic challenges to the psychological theories and interventions behind them. </p>
+            <p class="pf-desc">
+              Used in demonstrations with stakeholders in higher education on the reasons why students need more contextual support in higher education.
+            </p>
+          </p>
+          <p class="pf-team"><b>Team:</b> Internal Stakeholders</p>
+          <div class="pf-tags">
+            <span class="badge badge-teal">Tableau</span>
+            <span class="badge badge-coral">R</span>
+            <span class="badge badge-yellow">Data Visualization</span>
+          </div>
+        </article>
+        <article class="pf-item">
+          <div class="pf-icon">📉</div>
+          <h3 class="pf-title">EdTech Founders in a Funding Drought</h3>
+          <p class="pf-desc">
+            A survey of EdTech founders on how they are building through the sharpest funding decline in a decade — investment had fallen back to 2014 levels. Findings showed founders leaning on personal networks rather than institutional capital, running lean while still growing paying customers, and expecting more appetite for AI in higher education than administrators and faculty actually report.
+          </p>
+          <p class="pf-team"><b>Team:</b> Accelerator Consulting, Internal Research, Editorial, and Creative &amp; Graphics</p>
+          <div class="pf-tags">
+            <span class="badge badge-teal">Survey Research</span>
+            <span class="badge badge-coral">Mixed Methods</span>
+            <span class="badge badge-purple">Published Report</span>
+          </div>
+          <div class="pf-links">
+            <a class="pf-link" href="https://www.wgulabs.org/posts/how-edtech-founders-are-driving-startup-success-in-a-funding-drought" target="_blank" rel="noopener">Read the report →</a>
+          </div>
+        </article>
+        <article class="pf-item">
+          <div class="pf-icon">🎱</div>
+          <h3 class="pf-title">Bingo App</h3>
+          <p class="pf-desc">
+            A real-time Bingo app built for a company-wide onsite event and played by six teams on their own phones. A crowd favorite. And a hard test of how far vibe coding holds up under live conditions.
+          </p>
+          <p class="pf-team"><b>Team:</b> UX Design</p>
+          <div class="pf-tags">
+            <span class="badge badge-orange">Vibe Coded</span>
+            <span class="badge badge-teal">React · TypeScript</span>
+            <span class="badge badge-purple">Real-time</span>
+          </div>
+        </article>
+
         </div>
+
+        <button class="pf-nav" type="button" onclick="pfGo(1)" aria-label="Next project">&#8594;</button>
       </div>
 
-      <div class="portfolio-featured-info">
-        <div class="portfolio-tag">⭐ Featured Project</div>
-        <div class="portfolio-title">WGU Cohort App</div>
-        <p class="portfolio-desc">
-          A full-stack community platform for WGU students — vibe-coded from scratch using React, TypeScript, and Firebase. Designed to help cohorts of students connect, collaborate, and support each other through their academic journey.
-        </p>
-        <div class="portfolio-tech">
-          <span class="tech-chip">React 19</span>
-          <span class="tech-chip">TypeScript</span>
-          <span class="tech-chip">Firebase</span>
-          <span class="tech-chip">Tailwind CSS</span>
-          <span class="tech-chip">Vite</span>
-          <span class="tech-chip">Radix UI</span>
-          <span class="tech-chip">OpenAI API</span>
-        </div>
-        <div class="portfolio-features">
-          <div class="portfolio-feature">Smart cohort matching & management with admin dashboard</div>
-          <div class="portfolio-feature">Real-time peer messaging with AI-powered content moderation</div>
-          <div class="portfolio-feature">Threaded discussions, weekly activity schedules & nudge system</div>
-          <div class="portfolio-feature">Peer awards system with weekly nomination cycles</div>
-          <div class="portfolio-feature">Engagement metrics dashboard for facilitators</div>
-          <div class="portfolio-feature">Multi-step onboarding with privacy controls</div>
-          <div class="portfolio-feature">Firebase Auth with email verification & password reset</div>
-        </div>
-        <div class="portfolio-links">
-          <a href="https://github.com" class="link-btn link-btn-primary" target="_blank">
-            <span>⭐</span> View on GitHub
-          </a>
-          <a href="#contact" class="link-btn link-btn-ghost">
-            <span>💬</span> Learn More
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Other Projects -->
-    <div class="project-grid fade-up">
-      <div class="project-card">
-        <div class="project-card-icon">🎱</div>
-        <div class="project-card-title">Bingo App</div>
-        <p class="project-card-desc">
-          A fun, interactive Bingo web app vibe-coded for a company-wide onsite event. Enabled coworkers to play real-time Bingo during team activities — a crowd favorite that put "vibe coding" to the ultimate test.
-        </p>
-        <div class="project-card-tags">
-          <span class="badge badge-orange">Vibe Coded</span>
-          <span class="badge badge-teal">JavaScript</span>
-          <span class="badge badge-purple">Real-time</span>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-card-icon">📊</div>
-        <div class="project-card-title">Student Success Research Dashboards</div>
-        <p class="project-card-desc">
-          Interactive Tableau and Google Sheets dashboards visualizing the relationships between student demographics, academic challenges, psychological theories, and outcomes — used by higher education institutions to support student success.
-        </p>
-        <div class="project-card-tags">
-          <span class="badge badge-teal">Tableau</span>
-          <span class="badge badge-coral">R</span>
-          <span class="badge badge-yellow">Data Visualization</span>
-        </div>
-      </div>
-
-      <div class="project-card" style="border-color:rgba(200,169,110,0.25)">
-        <div class="project-card-icon">📑</div>
-        <div class="project-card-title">Drowning in Debt: Student Loan Research Report</div>
-        <p class="project-card-desc">
-          Led a 10-person cross-functional team (WGU Labs × Savi × Gallup) on a nationally representative survey of <strong style="color:#e8e4d9">3,056 student loan borrowers</strong>. Key finding: <strong style="color:#e8e4d9">43% struggle to repay</strong>, with disproportionate impact on Black, LatinX, and women borrowers. The report triggered national media coverage and a call to action for employer and policy reform.
-        </p>
-        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:0.75rem 0;">
-          <span style="font-size:0.72rem;font-weight:700;color:#8bc4a0;background:rgba(139,196,160,0.1);border:1px solid rgba(139,196,160,0.2);border-radius:6px;padding:3px 8px;">📰 Inside Higher Ed</span>
-          <span style="font-size:0.72rem;font-weight:700;color:#c8a96e;background:rgba(200,169,110,0.1);border:1px solid rgba(200,169,110,0.2);border-radius:6px;padding:3px 8px;">📡 GlobeNewswire</span>
-          <span style="font-size:0.72rem;font-weight:700;color:#a8d5b8;background:rgba(168,213,184,0.1);border:1px solid rgba(168,213,184,0.2);border-radius:6px;padding:3px 8px;">🎤 AEFP 2024</span>
-        </div>
-        <div class="project-card-tags">
-          <span class="badge badge-purple">n=3,056 National Survey</span>
-          <span class="badge badge-teal">Gallup Partnership</span>
-          <span class="badge badge-yellow">Policy Impact</span>
-        </div>
-        <a href="https://www.wgulabs.org/posts/drowning-in-debt-student-loans-weigh-down-borrowers" target="_blank" style="display:inline-flex;align-items:center;gap:0.4rem;margin-top:1rem;font-size:0.78rem;font-weight:600;color:var(--teal);text-decoration:none;">Read the Report →</a>
-      </div>
-
-      <div class="project-card">
-        <div class="project-card-icon">🤖</div>
-        <div class="project-card-title">AI Product Evaluations</div>
-        <p class="project-card-desc">
-          Systematic usability testing and evaluation of AI tools including Cursor, ChatGPT, Claude, and Lazuli for integration into EdTech product development. Contributed to AI hackathon projects addressing challenges in higher education.
-        </p>
-        <div class="project-card-tags">
-          <span class="badge badge-teal">AI/ML</span>
-          <span class="badge badge-coral">UX Research</span>
-          <span class="badge badge-purple">EdTech</span>
-        </div>
+      <div class="pf-foot">
+        <div class="pf-dots" id="pfDots" role="tablist" aria-label="Select a project"></div>
+        <span class="pf-count"><span id="pfNum">1</span> of <span id="pfTotal">5</span></span>
       </div>
     </div>
   </section>
@@ -1046,6 +1085,15 @@
     <h2 class="section-title">Publications & Reports</h2>
     <p class="section-desc">Peer-reviewed publications, national reports, and public-facing briefs — research that reaches beyond the lab.</p>
     <div class="pub-grid fade-up">
+
+      <div class="pub-card">
+        <span class="pub-type pub-type-report">Report</span>
+        <div class="pub-content">
+          <div class="pub-year">WGU Labs · 2025</div>
+          <div class="pub-title"><a href="https://www.wgulabs.org/posts/beyond-counseling-unlocking-student-belonging-through-peer-connection" target="_blank">Beyond Counseling: Unlocking Student Belonging through Peer Connection</a></div>
+          <div class="pub-venue">Author</div>
+        </div>
+      </div>
 
       <div class="pub-card">
         <span class="pub-type pub-type-report">Report</span>
@@ -1070,7 +1118,16 @@
         <div class="pub-content">
           <div class="pub-year">WGU Labs · 2024</div>
           <div class="pub-title"><a href="https://www.wgulabs.org/posts/drowning-in-debt-student-loans-weigh-down-borrowers" target="_blank">Drowning in Debt: Student Loans Weigh Down Borrowers</a></div>
-          <div class="pub-venue">Lead author · Covered by <em>Inside Higher Ed</em> & GlobeNewswire</div>
+          <div class="pub-venue">Lead author · Covered by <a class="ilink" href="https://www.insidehighered.com/news/quick-takes/2024/01/11/new-report-finds-student-debt-hurts-minority-groups-most" target="_blank" rel="noopener">Inside Higher Ed</a> and <a class="ilink" href="https://www.luminafoundation.org/resource/drowning-in-debt/" target="_blank" rel="noopener">Lumina</a></div>
+        </div>
+      </div>
+
+      <div class="pub-card">
+        <span class="pub-type pub-type-brief">Brief</span>
+        <div class="pub-content">
+          <div class="pub-year">WGU Labs · 2024</div>
+          <div class="pub-title"><a href="https://www.wgulabs.org/posts/institutional-support-matters-when-it-comes-to-belonging-research-brief" target="_blank">Institutional Support Matters When It Comes to Belonging | Research Brief</a></div>
+          <div class="pub-venue">Co-author with Audrieanna Burgin · Cited in <em>Degrees Without Doors</em> (WGU Labs, 2026)</div>
         </div>
       </div>
 
@@ -1132,31 +1189,31 @@
 
     <!-- Presentations -->
     <div style="margin-top:3rem">
-      <h3 style="font-family:'Poppins',sans-serif;font-size:1.35rem;font-weight:700;color:#fff;margin-bottom:1.5rem;">Selected Presentations</h3>
+      <h3 style="font-family:'Poppins',sans-serif;font-size:1.35rem;font-weight:700;color:var(--heading);margin-bottom:1.5rem;">Selected Presentations</h3>
       <div style="display:grid;gap:0.75rem;">
         <div class="pub-card">
-          <span class="pub-type" style="background:rgba(168,213,184,0.12);color:var(--pink);border:1px solid rgba(168,213,184,0.22);">Talk</span>
+          <span class="pub-type" style="background:rgba(57,104,81,0.12);color:var(--pink);border:1px solid rgba(57,104,81,0.22);">Talk</span>
           <div class="pub-content">
             <div class="pub-year">AEFP 2024</div>
             <div class="pub-title">Drowning in Debt: Student Loans Weigh Down Borrowers</div>
           </div>
         </div>
         <div class="pub-card">
-          <span class="pub-type" style="background:rgba(168,213,184,0.12);color:var(--pink);border:1px solid rgba(168,213,184,0.22);">Talk</span>
+          <span class="pub-type" style="background:rgba(57,104,81,0.12);color:var(--pink);border:1px solid rgba(57,104,81,0.22);">Talk</span>
           <div class="pub-content">
             <div class="pub-year">Partnership in Practice Series · 2023</div>
             <div class="pub-title">The Realities of Student Loan Repayment: Insights from a National Survey</div>
           </div>
         </div>
         <div class="pub-card">
-          <span class="pub-type" style="background:rgba(168,213,184,0.12);color:var(--pink);border:1px solid rgba(168,213,184,0.22);">Talk</span>
+          <span class="pub-type" style="background:rgba(57,104,81,0.12);color:var(--pink);border:1px solid rgba(57,104,81,0.22);">Talk</span>
           <div class="pub-content">
             <div class="pub-year">SPSP 2021</div>
             <div class="pub-title">The development of the "Student Fit in College Environments" instrument to measure underrepresented students' fit in college</div>
           </div>
         </div>
         <div class="pub-card">
-          <span class="pub-type" style="background:rgba(168,213,184,0.12);color:var(--pink);border:1px solid rgba(168,213,184,0.22);">Talk</span>
+          <span class="pub-type" style="background:rgba(57,104,81,0.12);color:var(--pink);border:1px solid rgba(57,104,81,0.22);">Talk</span>
           <div class="pub-content">
             <div class="pub-year">SPSP 2021</div>
             <div class="pub-title">The role of target race in the effect of ideal affect on perceptions of others</div>
@@ -1199,24 +1256,20 @@
     <div class="contact-inner fade-up">
       <div class="section-label" style="color:var(--teal);text-align:center">Let's Connect</div>
       <h2 class="section-title" style="text-align:center">Get In Touch</h2>
-      <p class="contact-desc">Whether you're interested in research collaboration, EdTech consulting, or just want to chat about data, equity, and vibe coding — I'd love to hear from you.</p>
+      <p class="contact-desc">Whether you're interested in research collaboration, EdTech consulting, or just want to chat about data, education equity, and vibe coding — I'd love to hear from you.</p>
       <div class="contact-links">
-        <a href="https://www.linkedin.com/in/anudhi-m/" target="_blank" class="contact-link" style="border-color:rgba(74,155,111,0.25)">
+        <a href="https://www.linkedin.com/in/anudhi-m/" target="_blank" class="contact-link" style="border-color:rgba(40,107,72,0.25)">
           <div class="contact-link-icon">💼</div>
           <div class="contact-link-label">LinkedIn</div>
           <div class="contact-link-value">anudhi-m</div>
         </a>
-        <a href="https://www.wgulabs.org/" target="_blank" class="contact-link" style="border-color:rgba(139,196,160,0.22)">
-          <div class="contact-link-icon">🔬</div>
-          <div class="contact-link-label">Organization</div>
-          <div class="contact-link-value">WGU Labs</div>
-        </a>
-        <a href="https://github.com" target="_blank" class="contact-link" style="border-color:rgba(255,255,255,0.1)">
+        
+        <a href="https://github.com" target="_blank" class="contact-link" style="border-color:rgba(17,24,20,0.12)">
           <div class="contact-link-icon">🐙</div>
           <div class="contact-link-label">GitHub</div>
           <div class="contact-link-value">@anudhim</div>
         </a>
-        <a href="mailto:anudhi.munasinghe@gmail.com" class="contact-link" style="border-color:rgba(74,155,111,0.22)">
+        <a href="mailto:anudhi.munasinghe@gmail.com" class="contact-link" style="border-color:rgba(40,107,72,0.22)">
           <div class="contact-link-icon">✉️</div>
           <div class="contact-link-label">Email</div>
           <div class="contact-link-value">gmail.com</div>
@@ -1224,10 +1277,11 @@
       </div>
     </div>
   </section>
+  </main>
 
   <!-- ═══ FOOTER ══════════════════════════════════════════════════ -->
   <footer>
-    <div class="footer-copy">© 2026 Anudhi Munasinghe · Built with ❤️ and a bit of vibe coding</div>
+    <div class="footer-copy">© 2026 Anudhi Munasinghe</div>
     <div class="footer-links">
       <a href="https://www.linkedin.com/in/anudhi-m/" target="_blank">LinkedIn</a>
       <a href="https://www.wgulabs.org/" target="_blank">WGU Labs</a>
@@ -1238,14 +1292,44 @@
   <!-- ═══ SCRIPTS ══════════════════════════════════════════════════ -->
   <script>
 
-    // Screenshot carousel
-    function showSlide(idx) {
-      document.querySelectorAll('.screenshot-slide').forEach((s, i) => s.classList.toggle('active', i === idx));
-      document.querySelectorAll('.screenshot-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+    // Links that open a new tab should say so to assistive tech
+    document.querySelectorAll('a[target="_blank"]').forEach(a => {
+      if (!a.getAttribute('aria-label')) {
+        a.setAttribute('aria-label', a.textContent.trim().replace(/\s+/g,' ') + ' (opens in a new tab)');
+      }
+    });
+
+    // Portfolio: one project on screen at a time
+    const pfItems = document.querySelectorAll('.pf-item');
+    const pfDots = document.getElementById('pfDots');
+    let pfIdx = 0;
+
+    document.getElementById('pfTotal').textContent = pfItems.length;
+
+    pfItems.forEach((item, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'pf-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', item.querySelector('.pf-title').textContent);
+      dot.addEventListener('click', () => pfShow(i));
+      pfDots.appendChild(dot);
+    });
+
+    function pfShow(i) {
+      pfIdx = (i + pfItems.length) % pfItems.length;
+      pfItems.forEach((el, n) => el.classList.toggle('active', n === pfIdx));
+      pfDots.querySelectorAll('.pf-dot').forEach((d, n) => d.classList.toggle('active', n === pfIdx));
+      document.getElementById('pfNum').textContent = pfIdx + 1;
     }
-    // Auto-advance carousel
-    let slideIdx = 0;
-    setInterval(() => { slideIdx = (slideIdx + 1) % 3; showSlide(slideIdx); }, 4000);
+    function pfGo(step) { pfShow(pfIdx + step); }
+
+    // Arrow keys move through projects while the section is in view
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const r = document.getElementById('portfolio').getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) pfGo(e.key === 'ArrowRight' ? 1 : -1);
+    });
 
     // Mobile menu toggle
     function toggleMenu() {
@@ -1274,7 +1358,7 @@
         if (window.scrollY >= sectionTop) current = section.getAttribute('id');
       });
       navLinks.forEach(link => {
-        link.style.color = link.getAttribute('href') === '#' + current ? '#fff' : '';
+        link.style.color = link.getAttribute('href') === '#' + current ? 'var(--heading)' : '';
       });
     });
 
@@ -1282,8 +1366,8 @@
     window.addEventListener('scroll', () => {
       const nav = document.getElementById('navbar');
       nav.style.background = window.scrollY > 20
-        ? 'rgba(13,26,18,0.97)'
-        : 'rgba(15,15,19,0.85)';
+        ? 'rgba(246,245,242,0.96)'
+        : 'rgba(246,245,242,0.85)';
     });
   </script>
 </body>
